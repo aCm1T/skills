@@ -6,6 +6,7 @@ A small, curated collection of reusable agent skills. Each skill is self-contain
 
 | Skill | What it does | Location |
 | --- | --- | --- |
+| [Blackboard 课件下载 (`blackboard-downloader`)](blackboard-downloader/SKILL.md) | Downloads selected Blackboard attachments, preserves course folders, and checks files against an inventory. | [`blackboard-downloader/`](blackboard-downloader/) |
 | [作业完成与核验 (`complete-coursework`)](complete-coursework/SKILL.md) | Completes, revises, and checks coursework deliverables while preserving essential reasoning and honest validation. | [`complete-coursework/`](complete-coursework/) |
 
 ## Use a skill
@@ -24,6 +25,10 @@ You can also download a ZIP from the repository's **Code → Download ZIP** menu
 
 ```text
 .
+├── blackboard-downloader/
+│   ├── SKILL.md
+│   ├── agents/
+│   └── references/
 ├── README.md
 └── complete-coursework/
     ├── SKILL.md
