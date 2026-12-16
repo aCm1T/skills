@@ -8,6 +8,7 @@ A small, curated collection of reusable agent skills. Each skill is self-contain
 | --- | --- | --- |
 | [Blackboard 课件下载 (`blackboard-downloader`)](blackboard-downloader/SKILL.md) | Downloads selected Blackboard attachments, preserves course folders, and checks files against an inventory. | [`blackboard-downloader/`](blackboard-downloader/) |
 | [作业完成与核验 (`complete-coursework`)](complete-coursework/SKILL.md) | Completes, revises, and checks coursework deliverables while preserving essential reasoning and honest validation. | [`complete-coursework/`](complete-coursework/) |
+| [考试 CP 制作 (`create-cheat-sheet`)](create-cheat-sheet/SKILL.md) | Builds lecture-ordered exam reference sheets with standard and compact LaTeX templates, printable PDFs, and editable sources. | [`create-cheat-sheet/`](create-cheat-sheet/) |
 
 ## Use a skill
 
@@ -30,11 +31,16 @@ You can also download a ZIP from the repository's **Code → Download ZIP** menu
 │   ├── agents/
 │   └── references/
 ├── README.md
-└── complete-coursework/
+├── complete-coursework/
+│   ├── SKILL.md
+│   ├── agents/
+│   ├── references/
+│   └── scripts/
+└── create-cheat-sheet/
     ├── SKILL.md
     ├── agents/
-    ├── references/
-    └── scripts/
+    ├── assets/
+    └── references/
 ```
 
 Each top-level directory is one skill. A skill may include a `SKILL.md`, optional UI metadata under `agents/`, supporting material under `references/`, and helper scripts under `scripts/`.

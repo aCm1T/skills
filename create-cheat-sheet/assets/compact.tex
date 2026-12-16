@@ -1,0 +1,143 @@
+% Tectonic / XeLaTeX. Edit course and examtitle below. Keep two column breaks per side.
+\documentclass[a4paper]{article}
+\usepackage[left=6mm,right=6mm,top=7mm,bottom=7mm]{geometry}
+\usepackage{lmodern}
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{Liberation Sans}{\setsansfont{Liberation Sans}}{\setsansfont{Latin Modern Sans}}
+\newcommand{\course}{Course}
+\newcommand{\examtitle}{Exam Reference Sheet}
+\usepackage{amsmath,amssymb,xcolor,graphicx,array}
+\DeclareFontFamily{U}{msa}{}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msa}{m}{n}{<->msam10}{}
+\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}
+\usepackage{fancyhdr}
+\setlength{\headheight}{0pt}
+\setlength{\footskip}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\fontsize{6.1}{7}\selectfont \course}
+\fancyfoot[R]{\fontsize{6.1}{7}\selectfont \thepage/2}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.3pt}
+\newsavebox{\sheetcolumn}
+\newcounter{sheetcol}
+\newcommand{\startcol}{\stepcounter{sheetcol}\begin{lrbox}{\sheetcolumn}\begin{minipage}[t]{0.3225\textwidth}\setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{1pt}\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}\setlength{\lineskip}{0.6pt}}
+\newcommand{\finishcol}{\end{minipage}\end{lrbox}\typeout{SHEETCOLUMN \thesheetcol: height=\the\dimexpr\ht\sheetcolumn+\dp\sheetcolumn\relax}\usebox{\sheetcolumn}}
+% Measure the title and all three columns together before shipping each page.
+\newsavebox{\sheetpagebox}
+\newcounter{pagecolumns}
+\newenvironment{sheetpage}[2]{%
+  \setcounter{pagecolumns}{1}%
+  \begin{lrbox}{\sheetpagebox}\begin{minipage}{\textwidth}%
+  \titlebar{#1}{#2}\noindent\startcol
+}{%
+  \finishcol\par\end{minipage}\end{lrbox}%
+  \ifnum\value{pagecolumns}=3\else
+    \PackageError{compact}{Expected three columns}{Use two column breaks per page.}%
+  \fi
+  \ifdim\dimexpr\ht\sheetpagebox+\dp\sheetpagebox\relax>\textheight
+    \PackageError{compact}{Page exceeds text height}{Shorten or redistribute entries.}%
+  \fi
+  \noindent\usebox{\sheetpagebox}\par
+}
+\newcommand{\columnbreak}{\finishcol\stepcounter{pagecolumns}\hfill\startcol}
+\setlength{\abovedisplayskip}{0pt}\setlength{\belowdisplayskip}{0pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}
+\setlength{\jot}{1pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbb I}\newcommand{\iid}{\overset{\mathrm{iid}}\sim}
+\newcommand{\Unif}{\operatorname{Unif}}\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Pois}{\operatorname{Pois}}\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tagline}[1]{{\fontsize{6.5}{7.4}\selectfont #1}\par}
+\setlength{\fboxsep}{1.5pt}
+\newcommand{\head}[2]{\par\vspace{1pt}\noindent\colorbox{black!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{0.5pt}\textbf{#1}\hfill{\fontsize{6.2}{7}\selectfont #2}\vspace{0.5pt}}}\par\vspace{1pt}}
+\newcommand{\sub}[1]{\par\textbf{#1}\enspace}
+\newcommand{\note}[1]{\par{\fontsize{7.1}{8.3}\selectfont\textbf{Caution: }#1}\par}
+\newcommand{\titlebar}[2]{\noindent{\fontsize{10}{11}\selectfont\bfseries \course\quad \examtitle}\hfill{\fontsize{8}{9}\selectfont #1}\par
+\vspace{2pt}\tagline{#2}\hrule\vspace{2pt}}
+\begin{document}\fontsize{7.5}{8.0}\selectfont
+\begin{sheetpage}{Front: L1--3}{Layout examples only. Read down each column, then left to right. Replace the examples and lecture labels before use.}
+\head{L1: Definitions}{Example}
+\sub{Expectation}
+For discrete $X$ with mass function $p$, if the sum is absolutely convergent,
+\[
+  \E[g(X)]=\sum_x g(x)p(x).
+\]
+For a continuous density, replace the sum by an integral.
+\sub{Variance}
+If $\E[X^2]<\infty$, writing $\mu=\E[X]$ gives
+\[
+\begin{aligned}
+ \Var(X)&=\E[(X-\mu)^2]\\
+        &=\E[X^2]-\mu^2.
+\end{aligned}
+\]
+\note{State assumptions and parameter conventions beside the formula.}
+\columnbreak
+\head{L2: Methods}{Example}
+\sub{Normal mean interval}
+For independent $X_i\sim N(\mu,\sigma^2)$ with known $\sigma>0$,
+\[
+ Z=\frac{\overline X-\mu}{\sigma/\sqrt n}\sim N(0,1).
+\]
+Let $z_q=\Phi^{-1}(q)$. A two-sided interval of coverage $1-\alpha$ is
+\[
+ \overline X\ \pm\ z_{1-\alpha/2}\frac{\sigma}{\sqrt n}.
+\]
+\note{Unknown variance needs a different pivot; distinguish exact from asymptotic results.}
+\columnbreak
+\head{L3: Application}{Example}
+\sub{Using an interval}
+Identify the target, verify the assumptions, choose the pivot and quantile, then substitute.
+For $n=25$, $\overline x=10$ and known $\sigma=2$, the 95\% interval is
+\[
+ 10\pm 1.96\frac{2}{5}=[9.216,10.784].
+\]
+\sub{Notation}
+Define the meaning of every reused symbol. Keep units and rate/scale conventions consistent.
+\note{These are layout examples, not a syllabus or a coverage claim.}
+\end{sheetpage}
+\newpage
+\begin{sheetpage}{Back: L4--6}{Example lookup: inverse CDF $\to$ L4, covariance $\to$ L5, practice checks $\to$ L6.}
+\head{L4: Transformation}{Example}
+\sub{Inverse CDF}
+For a continuous strictly increasing CDF $F$ and $U\sim\mathrm{Uniform}(0,1)$,
+\[
+ U=F(X)\quad\Longrightarrow\quad X=F^{-1}(U).
+\]
+For $F(x)=x^r$ on $0\le x\le1$, $r>0$,
+\[
+ U=X^r\quad\Longrightarrow\quad X=U^{1/r}.
+\]
+For a general CDF use its generalized inverse.
+\note{Retain the intermediate relation that determines the direction of the transform.}
+\columnbreak
+\head{L5: Dependence}{Example}
+\sub{Covariance matrix}
+With finite second moments,
+\[
+ \Sigma=\begin{pmatrix}
+ \Var(X)&\Cov(X,Y)\\
+ \Cov(X,Y)&\Var(Y)
+ \end{pmatrix}.
+\]
+For a fixed vector $a$ and random vector $V$ with covariance $\Sigma$,
+\[
+ \Var(a^{\top}V)=a^{\top}\Sigma a.
+\]
+\note{Check matrix dimensions; zero covariance alone does not imply independence.}
+\columnbreak
+\head{L6: Method selection}{Example}
+\sub{Quick lookup}
+Use short headings that follow the actual lecture order. Keep repeated definitions in one place with a nearby cross-reference.
+\sub{Practice check}
+Locate a method from a representative question. Confirm its assumptions and carry out the key step using only the entry.
+\sub{Final review}
+Replace all demonstration content, verify source coverage, compile, check page size and count, and inspect every rendered page.
+\note{After adding real content, recheck columns and pagination.}
+\end{sheetpage}
+\end{document}
